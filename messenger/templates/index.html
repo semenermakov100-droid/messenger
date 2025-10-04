@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мессенджер PRO</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ===== Аутентификация ===== -->
+<div id="auth">
+  <h3>Регистрация</h3>
+  <input id="reg-login" placeholder="Логин">
+  <input id="reg-pass" type="password" placeholder="Пароль">
+  <input id="reg-username" placeholder="Имя">
+  <input id="reg-avatar" placeholder="URL аватара">
+  <button id="btn-register">Зарегистрироваться</button>
+
+  <h3>Вход</h3>
+  <input id="login-login" placeholder="Логин">
+  <input id="login-pass" type="password" placeholder="Пароль">
+  <button id="btn-login">Войти</button>
+</div>
+
+<!-- ===== Основное приложение ===== -->
+<div id="app" style="display:none;">
+
+  <!-- ===== Боковая панель ===== -->
+  <div class="sidebar">
+    <div class="profile">
+      <img id="avatar" src="" alt="avatar">
+      <span id="username">Мой профиль</span>
+    </div>
+
+    <!-- ===== Навигация: Все чаты / Избранное ===== -->
+    <div class="tabs">
+      <button id="tab-all" class="active">Все чаты</button>
+      <button id="tab-fav">Избранное</button>
+    </div>
+
+    <!-- ===== Список чатов ===== -->
+    <div id="chats" data-current-room-id=""></div>
+  </div> <!-- закрыли sidebar -->
+
+  <!-- ===== Основной чат ===== -->
+  <div class="chat">
+    <div class="chat-header">
+      <span id="chat-name">Выбери чат</span>
+    </div>
+
+    <div id="messages" data-current-room-id=""></div>
+
+    <div class="chat-input">
+      <input id="msg" type="text" placeholder="Напиши сообщение...">
+      <button id="send">➤</button>
+    </div>
+  </div>
+
+</div> <!-- закрыли app -->
+
+<!-- ===== Socket.IO и JS ===== -->
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+<script src="/static/script.js"></script>
+
+</body>
+</html>

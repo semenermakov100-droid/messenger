@@ -1,0 +1,262 @@
+/* ===== Основные стили ===== */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    height: 100%;
+    background: #f0f0f0;
+}
+
+#auth {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+#auth input {
+    margin: 5px;
+    padding: 8px;
+    width: 200px;
+}
+
+#auth button {
+    margin: 5px;
+    padding: 8px 15px;
+}
+
+/* ===== Контейнер приложения ===== */
+#app {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ===== Боковая панель ===== */
+.sidebar {
+    width: 300px;
+    background: #fff;
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar .profile {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.sidebar .profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+#chats {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.chat-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-item:hover {
+    background: #f5f5f5;
+}
+
+.online-dot {
+    width: 10px;
+    height: 10px;
+    background: green;
+    border-radius: 50%;
+}
+
+/* ===== Основной чат ===== */
+.chat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #e5ddd5;
+}
+
+.chat-header {
+    padding: 15px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    font-weight: bold;
+}
+
+#messages {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.message {
+    margin: 5px 0;
+    display: flex;
+    align-items: flex-start;
+    max-width: 80%;
+}
+
+.message.me {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+.message.other {
+    align-self: flex-start;
+}
+
+.message .avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    margin: 0 10px;
+}
+
+.message div {
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    word-wrap: break-word;
+}
+
+.message.me div {
+    background: #dcf8c6;
+}
+
+.fav {
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.fav.active {
+    color: gold;
+}
+
+/* ===== Поле ввода ===== */
+.chat-input {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    background: #fff;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 8px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.chat-input button {
+    margin-left: 5px;
+    padding: 0 15px;
+    border: none;
+    background: #0084ff;
+    color: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.chat-input button:hover {
+    background: #006bbf;
+}
+
+/* ===== Адаптация под мобильные ===== */
+@media (max-width: 768px) {
+    #app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: 120px;
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .sidebar .profile {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-bottom: none;
+        margin-right: 10px;
+    }
+
+    #chats {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        flex: none;
+    }
+
+    .chat-item {
+        min-width: 120px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .chat {
+        flex: 1;
+        height: calc(100vh - 120px);
+    }
+
+    #messages {
+        padding: 5px;
+    }
+
+    .message .avatar {
+        width: 30px;
+        height: 30px;
+        margin: 0 5px;
+    }
+
+    .chat-input input {
+        padding: 6px;
+    }
+
+    .chat-input button {
+        padding: 0 10px;
+    }
+}
+.chat-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-item .last-msg {
+    font-size: 0.85em;
+    color: #666;
+}
+
+.chat-item .online-dot {
+    width: 10px;
+    height: 10px;
+    background: green;
+    border-radius: 50%;
+    display: inline-block;
+    margin-left: 5px;
+}
